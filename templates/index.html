@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Troubleshooting Assistant</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #2b6cb0 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem;
+    color: #1a202c;
+  }
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 2.5rem;
+  }
+  h1 {
+    color: #1a365d;
+    margin-top: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  .subtitle {
+    color: #718096;
+    font-size: 0.95rem;
+    margin: -0.5rem 0 1.5rem 0;
+  }
+  form {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #2b6cb0;
+  }
+  button {
+    padding: 0.75rem 1.5rem;
+    background: #2b6cb0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover {
+    background: #1a365d;
+  }
+  h2 {
+    color: #2b6cb0;
+    font-size: 1.1rem;
+    margin: 1rem 0 0.75rem 0;
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+  }
+  li {
+    margin-bottom: 0.5rem;
+    color: #2d3748;
+  }
+  .no-results {
+    background: #fff5f5;
+    color: #c53030;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #e53e3e;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>IT Troubleshooting Assistant</h1>
+  <p class="subtitle">Describe your issue and get step-by-step solutions</p>
+
+  <form method="POST">
+    <input type="text" name="issue" placeholder="e.g. Outlook not syncing, Teams camera not working..." required>
+    <button type="submit">Search</button>
+  </form>
+
+  {% if no_match %}
+  <p class="no-results">No troubleshooting steps found for your issue. Try describing it differently (e.g., "Outlook not syncing", "Teams camera not working", "Excel frozen") or contact IT support for help.</p>
+  {% elif result %}
+  <h2>Try these steps:</h2>
+  <ul>
+  {% for step in result %}
+  <li>{{ step }}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+</body>
+</html>
